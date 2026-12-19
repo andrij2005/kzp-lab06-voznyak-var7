@@ -1,0 +1,1 @@
+# kzp-lab06-voznyak-var7
