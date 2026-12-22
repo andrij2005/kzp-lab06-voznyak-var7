@@ -1,4 +1,42 @@
 # kzp-lab06-voznyak-var7
+# Автопарк і поїздки
+
+Java-проєкт для лабораторних робіт з варіанта №7 — «Автопарк і поїздки».
+Реалізації попередніх лабораторних збережені: запуск без аргументів обробляє
+`data/input.csv`, виконує запити Stream API та формує `out/report.txt`.
+
+## Лабораторна робота №5
+
+ЛР5 додає модель CSV-запису `TripRecord`, параметризоване сховище
+`Repository<T>`, анотацію `@CsvColumn`, універсальний рефлексивний експортер,
+CSV-парсер із підтримкою лапок і багаторядкових полів та файлові операції UTF-8.
+CSV має заголовки `авто`, `водій`, `дата`, `кілометраж`, `пальне`; записи можна
+знаходити за складеним ключем `vehicle + date`.
+
+Демонстраційний сценарій ЛР5 запускається окремо, не змінюючи типову поведінку
+ЛР4:
+
+```powershell
+.\mvnw.cmd package
+java -jar target\lab01-1.0.0-all.jar --lab5
+```
+
+Сценарій експортує п'ять записів у `data/lab05-trips.csv`, зчитує файл назад і
+перевіряє рівність списків до та після round-trip. Один із записів містить кому,
+лапки й перенесення рядка.
+
+## Перевірка
+
+Потрібна Java 21. Команди для Windows:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd verify
+.\mvnw.cmd package
+```
+
+`verify` запускає весь набір JUnit 5 тестів і SpotBugs. GitHub Actions має матрицю
+Ubuntu, Windows і macOS, виконує перевірку та пакування JAR і завантажує артефакт.
 
 ## Лабораторна робота №6
 
@@ -46,4 +84,40 @@ python -m venv .venv
 python -m venv .venv-wheel
 .\.venv-wheel\Scripts\python.exe -m pip install --no-deps dist\<wheel-файл>.whl
 .\.venv-wheel\Scripts\python.exe -m kzp_lab06.cli data\trips.csv reports\wheel-report.txt
+```
+
+---
+
+## Лабораторна робота №7
+
+ЛР7 розширює проєкт об'єктно-орієнтованою моделлю для варіанта №7 («Автопарк і поїздки»). Замість словників використовуються типізовані класи `Trip`, `PassengerTrip` і `CargoTrip` із валідацією полів, властивостями (`@property`) та магічними методами.
+
+Структура Python-коду ЛР7:
+
+```text
+src/kzp_lab07/
+├── __init__.py
+├── errors.py
+├── models.py
+├── loader.py
+├── analysis.py
+├── reporting.py
+└── cli.py
+tests/
+data/trips-lab07.csv
+```
+
+### Локальний запуск ЛР7
+
+```powershell
+.\.venv\Scripts\python.exe -m kzp_lab07.cli --version
+.\.venv\Scripts\python.exe -m kzp_lab07.cli data\trips-lab07.csv reports\trip-report-lab07.txt
+```
+
+Перевірка:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\ruff.exe check .
+.\.venv\Scripts\ruff.exe format --check .
 ```

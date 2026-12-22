@@ -921,3 +921,62 @@ python -m build
 
 - Репозиторій: `https://github.com/andrij2005/kzp-lab06-voznyak-var7`
 - GitHub Actions (`Python CI`): перевіряє `pytest`, `ruff check .`, `ruff format --check .`, збірку `wheel` та завантаження артефакту `lab06-wheel-<os>` на `ubuntu-latest`, `windows-latest` та `macos-latest`.
+
+---
+
+## Лабораторна робота №7
+
+### Тема, варіант та середовище
+
+- Тема: об'єктно-орієнтоване програмування засобами Python.
+- Предметна область: «Автопарк і поїздки».
+- Варіант №7.
+- ОС: Windows; перевірки також налаштовано для Ubuntu та macOS через GitHub Actions.
+- Мінімальна версія Python: 3.11.
+
+### Формат CSV
+
+Вхідний файл `data/trips-lab07.csv` має заголовки:
+`vehicle,driver,date,kilometers,fuel_liters,type,extra_value`.
+
+Типи полів:
+
+- `vehicle` — непорожній текст;
+- `driver` — непорожній текст;
+- `date` — дата у форматі ISO `YYYY-MM-DD`;
+- `kilometers` — скінченне невід'ємне число;
+- `fuel_liters` — скінченне невід'ємне число;
+- `type` — тип поїздки (`PASSENGER` або `CARGO`);
+- `extra_value` — кількість пасажирів (`int >= 0`) для `PASSENGER` або вага вантажу (`float >= 0`) для `CARGO`.
+
+### Структура Python-пакета (`src/kzp_lab07/`)
+
+- `errors.py` оголошує `DataError`;
+- `models.py` містить ієрархію класів `Trip`, `PassengerTrip`, `CargoTrip` із `@property` та валідацією;
+- `loader.py` читає CSV через `csv.DictReader` та створює типізовані об'єкти поїздок;
+- `analysis.py` відбирає поїздки (`kilometers > 100`), підсумовує дистанцію, витрату пального та унікальних водіїв;
+- `reporting.py` форматує та записує текстовий звіт у UTF-8;
+- `cli.py` обробляє аргументи командного рядка, підтримує `--version` (`0.1.0`) і повертає коди завершення (`0` або `2`).
+
+### Обробка помилок
+
+Неправильний заголовок, порожнє текстове поле, невідомий тип поїздки або некоректне значення в `date`, `kilometers`, `fuel_liters` чи `extra_value` перетворюються на `DataError` із номером рядка та точною назвою проблемного поля. Первинна причина зберігається через `raise ... from`.
+
+### Тестування та перевірка якості
+
+Локальні перевірки у `.venv`:
+
+```powershell
+python -m pytest
+ruff check .
+ruff format --check .
+python -m kzp_lab07.cli --version
+```
+
+Результат: 50 тестів `pytest` пройдено; `ruff check .` та `ruff format --check .` пройдено без зауважень; `cli --version` виводить `0.1.0`.
+
+### GitHub Actions, Issues та Pull Request
+
+- Репозиторій: `https://github.com/andrij2005/kzp-lab06-voznyak-var7`
+- Гілка розробки: `lab7-var7` (резервна копія ЛР6 збережена в гілці `lab6-var7`).
+- GitHub Actions (`Python CI`): перевіряє `pytest`, `ruff check .`, `ruff format --check .` та збірку `wheel` на `ubuntu-latest`, `windows-latest` та `macos-latest`.
